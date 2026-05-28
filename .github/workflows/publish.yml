@@ -35,7 +35,16 @@ jobs:
         with:
           targets: ${{ matrix.job.target }}
 
-      - name: Build code-sage
+      - name: Build code-sage (Windows)
+        if: matrix.job.os == 'windows-latest'
+        working-directory: code-sage
+        run: cargo build --release --target ${{ matrix.job.target }}
+        env:
+          CC: clang
+          CXX: clang++
+
+      - name: Build code-sage (Others)
+        if: matrix.job.os != 'windows-latest'
         working-directory: code-sage
         run: cargo build --release --target ${{ matrix.job.target }}
 
