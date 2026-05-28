@@ -40,8 +40,8 @@ jobs:
         working-directory: code-sage
         run: cargo build --release --target ${{ matrix.job.target }}
         env:
-          CC: clang
-          CXX: clang++
+          CC: clang-cl
+          CXX: clang-cl
 
       - name: Build code-sage (Others)
         if: matrix.job.os != 'windows-latest'
