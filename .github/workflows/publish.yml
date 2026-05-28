@@ -1,0 +1,76 @@
+name: Build and Publish code-sage-bin
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build ${{ matrix.job.target }}
+    runs-on: ${{ matrix.job.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        job:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, pkg: linux-x64, ext: "" }
+          - { os: macos-latest, target: x86_64-apple-darwin, pkg: darwin-x64, ext: "" }
+          - { os: macos-latest, target: aarch64-apple-darwin, pkg: darwin-arm64, ext: "" }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, pkg: win32-x64, ext: ".exe" }
+    steps:
+      - name: Checkout wrapper repository
+        uses: actions/checkout@v4
+        with:
+          path: wrapper
+
+      - name: Checkout code-sage repository
+        uses: actions/checkout@v4
+        with:
+          repository: faxioman/code-sage
+          path: code-sage
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.job.target }}
+
+      - name: Build code-sage
+        working-directory: code-sage
+        run: cargo build --release --target ${{ matrix.job.target }}
+
+      - name: Prepare binary for npm package
+        shell: bash
+        run: |
+          mkdir -p wrapper/npm/${{ matrix.job.pkg }}
+          cp code-sage/target/${{ matrix.job.target }}/release/code-sage${{ matrix.job.ext }} wrapper/npm/${{ matrix.job.pkg }}/
+          
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Publish platform package
+        working-directory: wrapper/npm/${{ matrix.job.pkg }}
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  publish-wrapper:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout wrapper repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Publish main wrapper package
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

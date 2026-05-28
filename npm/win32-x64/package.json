@@ -1,0 +1,13 @@
+{
+  "name": "@dx-matrix/code-sage-win32-x64",
+  "version": "0.1.0",
+  "description": "code-sage binary for win32 x64",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@dx-matrix/code-sage-darwin-x64",
+  "version": "0.1.0",
+  "description": "code-sage binary for darwin x64",
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "author": "",
+  "license": "MIT"
+}
