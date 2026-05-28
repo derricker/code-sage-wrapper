@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         job:
-          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, pkg: linux-x64, ext: "" }
-          - { os: macos-latest, target: x86_64-apple-darwin, pkg: darwin-x64, ext: "" }
-          - { os: macos-latest, target: aarch64-apple-darwin, pkg: darwin-arm64, ext: "" }
+          # 暂时注释掉已经成功的平台，避免重复发布报错，并且节约时间
+          # - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, pkg: linux-x64, ext: "" }
+          # - { os: macos-latest, target: x86_64-apple-darwin, pkg: darwin-x64, ext: "" }
+          # - { os: macos-latest, target: aarch64-apple-darwin, pkg: darwin-arm64, ext: "" }
           - { os: windows-latest, target: x86_64-pc-windows-msvc, pkg: win32-x64, ext: ".exe" }
     steps:
       - name: Checkout wrapper repository
