@@ -1,6 +1,6 @@
 {
   "name": "@dx-matrix/code-sage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for semantic code search",
   "main": "index.js",
   "bin": {
@@ -10,10 +10,10 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "optionalDependencies": {
-    "@dx-matrix/code-sage-darwin-arm64": "0.1.0",
-    "@dx-matrix/code-sage-darwin-x64": "0.1.0",
-    "@dx-matrix/code-sage-linux-x64": "0.1.0",
-    "@dx-matrix/code-sage-win32-x64": "0.1.0"
+    "@dx-matrix/code-sage-darwin-arm64": "0.1.1",
+    "@dx-matrix/code-sage-darwin-x64": "0.1.1",
+    "@dx-matrix/code-sage-linux-x64": "0.1.1",
+    "@dx-matrix/code-sage-win32-x64": "0.1.1"
   },
   "keywords": [
     "mcp",
